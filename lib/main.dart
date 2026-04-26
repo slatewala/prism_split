@@ -41,13 +41,16 @@ class _GamePageState extends State<GamePage> {
   Offset _prismCenter = const Offset(0, 0);
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _newRound());
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_size == Size.zero) {
+      _size = MediaQuery.of(context).size;
+      _newRound();
+    }
   }
 
   void _newRound() {
-    final s = MediaQuery.of(context).size;
+    final s = _size == Size.zero ? MediaQuery.of(context).size : _size;
     _size = s;
     _prismCenter = Offset(s.width * 0.45, s.height * 0.5);
     _targetColor = _rng.nextInt(5);
